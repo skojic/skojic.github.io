@@ -41,7 +41,7 @@ Verify a deploy by downloading a file over HTTPS and comparing it with the local
 - `scripts/check.mjs`: the pre-deploy check, see "Check, then deploy"
 - `site/logo/symbols.svg`: the sk logo, drawn from Schibsted Grotesk letterforms as outlines. Pages use it with `<use href="/logo/symbols.svg#sk-check">`.
 - `site/fonts/`: Schibsted Grotesk, self-hosted, Latin subset (SIL Open Font License, see `site/fonts/OFL.txt`)
-- `site/img/og.png`: the preview image shown when the link is shared
+- `site/img/og-v2.png`: the preview image shown when the home page is shared. A changed image needs a new file name (see "Change an image"); `og.png` is the previous version, kept for links already shared
 - `site/_headers`: security headers and caching
 - `wrangler.jsonc`: the Worker that serves the site on srdjankojic.com
 - `www-redirect/`: a second, separate Worker on www.srdjankojic.com that sends every request to the same path on srdjankojic.com (301). It rarely changes; deploy it from its own folder with `cd www-redirect && npx wrangler deploy`.
@@ -53,7 +53,7 @@ Verify a deploy by downloading a file over HTTPS and comparing it with the local
 - **Add a page:** copy a case study, change the canonical URL and the Open Graph tags, and add the page to `site/sitemap.xml`.
 - **Change an image, font or the logo:** files in `site/img/`, `site/fonts/` and `site/logo/` are cached for a year. A changed file needs a new file name, or returning visitors keep the old one.
 - **The header is repeated on every page.** If you change it, change it on all of them; the check fails until they match. To add a section to the menu, add it to the nav on every page.
-- **Change the positioning:** edit `positioning.json` first, then the home page until the check passes: `<title>`, meta description, `og:` and `twitter:` tags, and the JSON-LD `name` and `jobTitle`. The check does not see the hero, About, the JSON-LD person description, `site/img/og.png`, the CV PDF or the LinkedIn headline; update those by hand.
+- **Change the positioning:** edit `positioning.json` first, then the home page until the check passes: `<title>`, meta description, `og:` and `twitter:` tags, and the JSON-LD `name` and `jobTitle`. The check does not see the hero, About, the JSON-LD person description, `site/img/og-v2.png`, the CV PDF or the LinkedIn headline; update those by hand.
 
 ## Content security
 
