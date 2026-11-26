@@ -17,12 +17,14 @@
   };
   const open = (url) => () => { dialog.close(); window.open(url, "_blank", "noopener"); };
 
+  // "Go to" commands come from the header nav, so the menu and the nav always use the same names.
+  // A nav item with the hidden attribute shows only in the menu.
+  const sections = [...document.querySelectorAll(".site-header nav a[href*='#']")].map((a) => ({
+    group: "Go to", label: a.textContent.trim(), run: go(new URL(a.href).hash),
+  }));
+
   const commands = [
-    { group: "Go to", label: "About", run: go("#about") },
-    { group: "Go to", label: "Work", run: go("#work") },
-    { group: "Go to", label: "Projects", run: go("#projects") },
-    { group: "Go to", label: "Talks", run: go("#talks") },
-    { group: "Go to", label: "Contact", run: go("#contact") },
+    ...sections,
     {
       group: "Do", label: "Copy email",
       run: async () => {
@@ -120,7 +122,7 @@
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 })();
 
-// Light and dark theme switch. theme.js sets the starting theme before first paint.
+// Light and dark theme switch. The inline snippet in each page's <head> sets the starting theme before first paint.
 (() => {
   const root = document.documentElement;
   document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.addEventListener("click", () => {

@@ -12,11 +12,21 @@ npx wrangler dev --port 8787
 
 Then open http://localhost:8787. This serves `site/` the way Cloudflare does: clean URLs, `_headers` and the 404 page.
 
-## Deploy
+## Check, then deploy
 
 ```sh
+node scripts/check.mjs
 npx wrangler deploy
 ```
+
+`scripts/check.mjs` reads `site/` and changes nothing. It fails, naming the page, when:
+
+- the theme snippet differs between pages, or its hash no longer matches the CSP in `site/_headers`
+- the header or the command menu differs between pages
+- a nav link points at a section id that does not exist on the home page
+- a page uses an inline `style=""` (the CSP blocks it)
+- an indexable page has the wrong canonical URL, is missing from `site/sitemap.xml`, or its Twitter and Open Graph tags disagree
+- the home page's title, description or job title differ from `positioning.json`
 
 Verify a deploy by downloading a file over HTTPS and comparing it with the local copy, for example `curl -s https://srdjankojic.com/ | cmp - site/index.html`.
 
@@ -26,7 +36,9 @@ Verify a deploy by downloading a file over HTTPS and comparing it with the local
 - `site/index.html`: home page, meta tags and structured data
 - `site/work/`: case studies
 - `site/styles.css`: the whole design. Colours for dark and light are variables at the top.
-- `site/main.js`: the ⌘K / Ctrl+K command menu and the theme switch
+- `site/main.js`: the ⌘K / Ctrl+K command menu and the theme switch. The menu's "Go to" list is read from the header nav; a nav item marked `hidden` (About) shows only in the menu.
+- `positioning.json`: the approved wording for how the site describes its owner. Not published; the check compares the home page against it.
+- `scripts/check.mjs`: the pre-deploy check, see "Check, then deploy"
 - `site/logo/symbols.svg`: the sk logo, drawn from Schibsted Grotesk letterforms as outlines. Pages use it with `<use href="/logo/symbols.svg#sk-check">`.
 - `site/fonts/`: Schibsted Grotesk, self-hosted, Latin subset (SIL Open Font License, see `site/fonts/OFL.txt`)
 - `site/img/og.png`: the preview image shown when the link is shared
@@ -40,7 +52,8 @@ Verify a deploy by downloading a file over HTTPS and comparing it with the local
 - **Add a screenshot to a case study:** save the 1600 px original plus 800 px and 1200 px WebP copies (`name-800.webp`, `name-1200.webp`), and copy the `srcset` and `sizes` from an existing `<img>`. Phones then download the small copy.
 - **Add a page:** copy a case study, change the canonical URL and the Open Graph tags, and add the page to `site/sitemap.xml`.
 - **Change an image, font or the logo:** files in `site/img/`, `site/fonts/` and `site/logo/` are cached for a year. A changed file needs a new file name, or returning visitors keep the old one.
-- **The header is repeated on every page.** If you change it, change it on all of them.
+- **The header is repeated on every page.** If you change it, change it on all of them; the check fails until they match. To add a section to the menu, add it to the nav on every page.
+- **Change the positioning:** edit `positioning.json` first, then the home page until the check passes: `<title>`, meta description, `og:` and `twitter:` tags, and the JSON-LD `name` and `jobTitle`. The check does not see the hero, About, the JSON-LD person description, `site/img/og.png`, the CV PDF or the LinkedIn headline; update those by hand.
 
 ## Content security
 
