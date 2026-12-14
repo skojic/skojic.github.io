@@ -41,7 +41,7 @@ Verify a deploy by downloading a file over HTTPS and comparing it with the local
 - `scripts/check.mjs`: the pre-deploy check, see "Check, then deploy"
 - `site/logo/symbols.svg`: the sk logo, drawn from Schibsted Grotesk letterforms as outlines. Pages use it with `<use href="/logo/symbols.svg#sk-check">`.
 - `site/fonts/`: Schibsted Grotesk, self-hosted, Latin subset (SIL Open Font License, see `site/fonts/OFL.txt`)
-- `site/img/og-v2.png`: the preview image shown when the home page is shared. A changed image needs a new file name (see "Change an image"); `og.png` is the previous version, kept for links already shared
+- `site/img/og-v3.png`: the preview image shown when the home page is shared. A changed image needs a new file name (see "Change an image"); `og.png` and `og-v2.png` are previous versions, kept for links already shared
 - `site/_headers`: security headers and caching
 - `wrangler.jsonc`: the Worker that serves the site on srdjankojic.com
 - `www-redirect/`: a second, separate Worker on www.srdjankojic.com that sends every request to the same path on srdjankojic.com (301). It rarely changes; deploy it from its own folder with `cd www-redirect && npx wrangler deploy`.
