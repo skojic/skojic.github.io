@@ -131,3 +131,50 @@
     try { localStorage.setItem("theme", next); } catch {}
   }));
 })();
+
+// Home page motion and interaction. Everything here is extra: the page reads in full without it.
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // The pipeline line draws once, when it scrolls into view.
+  const route = document.querySelector(".route");
+  if (route && !calm && "IntersectionObserver" in window && route.getBoundingClientRect().top > innerHeight) {
+    route.classList.add("wait");
+    new IntersectionObserver(([e], o) => {
+      if (e.isIntersecting) { route.classList.remove("wait"); o.disconnect(); }
+    }, { threshold: .6 }).observe(route);
+  }
+
+  // The header marks the section being read.
+  const links = [...document.querySelectorAll(".home .site-header nav a[href*='#']")];
+  if (links.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const link = links.find((a) => a.hash === "#" + e.target.id);
+      if (!link) return;
+      if (e.isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach((a) => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
+  }
+
+  // Vegvord illustration: one robot goes quiet, an alert is sent, it comes back.
+  const box = document.querySelector("[data-console]");
+  if (!box) return;
+  const button = box.querySelector("[data-silence]");
+  const row = box.querySelector("[data-target]");
+  const state = row.querySelector("b");
+  const log = box.querySelector("[data-log]");
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.disabled = true;
+    row.classList.add("quiet");
+    state.textContent = "Gone quiet";
+    log.textContent = "Robot B missed its report. Alert e-mail sent.";
+    setTimeout(() => {
+      row.classList.remove("quiet");
+      state.textContent = "Running";
+      log.textContent = "Robot B is reporting again. One “back to normal” e-mail sent.";
+      button.disabled = false;
+    }, 3500);
+  });
+})();
