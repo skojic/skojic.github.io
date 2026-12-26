@@ -13,5 +13,7 @@
     { "pattern": "srdjankojic.com", "custom_domain": true }
   ],
   "workers_dev": false,
-  "preview_urls": false
+  "preview_urls": false,
+  // Branch builds run `wrangler preview`, which needs this block; it may be empty.
+  "previews": {}
 }
